@@ -6,7 +6,5 @@ import { join, dirname, basename, resolve } from 'node:path';
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-    writeFileSync('/output/' + name.slice(0, -2) + 'out', readFileSync(path, 'utf8').replace(/([^
-])([^
-])/ug, '$2$1'));
+    writeFileSync('/output/' + name.slice(0, -2) + 'out', readFileSync(path, 'utf8').replace(/([^\n])([^\n])/ug, '$2$1'));
 }
